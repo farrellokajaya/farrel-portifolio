@@ -11,6 +11,26 @@ This portfolio presents my background as an Informatics Engineering graduate wit
 
 It provides recruiters and collaborators with a structured overview of my professional experience, education, technical capabilities, completed training, and software projects.
 
+## Portfolio Preview
+
+### Homepage
+
+![Farrel Lokajaya portfolio homepage](docs/screenshots/portfolio-home.webp)
+
+### Selected Projects
+
+![Farrel Lokajaya selected projects](docs/screenshots/portfolio-projects.webp)
+
+### Mobile Experience
+
+<p align="center">
+  <img
+    src="docs/screenshots/portfolio-mobile.webp"
+    alt="Farrel Lokajaya portfolio mobile layout"
+    width="360"
+  >
+</p>
+
 ## Key Features
 
 - Responsive single-page portfolio
@@ -141,7 +161,7 @@ Changes pushed to the production branch are automatically deployed through the c
 
 - **LinkedIn:** [Farrel Lokajaya](https://www.linkedin.com/in/farrel-lokajaya-a25944203/)
 - **GitHub:** [farrellokajaya](https://github.com/farrellokajaya)
-- **Portfolio:** [farrel-portofolio-liard.vercel.app](https://farrel-portofolio-liard.vercel.app/)
+- **Portofolio:** [farrel-portofolio-liard.vercel.app](https://farrel-portofolio-liard.vercel.app/)
 
 ## Project Status
 
