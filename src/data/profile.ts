@@ -7,7 +7,7 @@ export type ProfileDetail = {
 
 export const profileContent = {
   availability:
-    "Open to Junior Web Development or Junior Data Science opportunities",
+    "Currently a Digital Transformation Intern at PT DENSO Indonesia",
 
   heroSummary:
     "I build modern web applications and data-driven solutions designed to solve real-world problems.",
@@ -17,9 +17,9 @@ export const profileContent = {
   aboutParagraphs: [
     "I'm a fresh graduate in Informatics Engineering with an interest in building useful and accessible web applications. I enjoy working across web development, data analysis, and machine learning.",
 
-    "During my internship at Nutrifood, I gained experience working with Django, admin dashboards, and data visualization. I also continue developing personal projects to strengthen my full-stack development and problem-solving skills.",
+    "I'm currently a Digital Transformation Intern at PT DENSO Indonesia, where I support machine data acquisition and production monitoring initiatives in Production Engineering.",
 
-    "I value clean implementation, practical solutions, and continuous learning. I'm currently looking for an opportunity where I can contribute while continuing to grow as a developer.",
+    "Previously, I completed a three-month internship as a Web Developer Intern at Nutrifood, working with Django, admin dashboards, and data visualization. I also continue developing personal projects to strengthen my full-stack development and problem-solving skills.",
   ],
 
   contactTitle: "Let's work together",
@@ -36,6 +36,10 @@ export const profileDetails: readonly ProfileDetail[] = [
   {
     label: "Experience",
     value: "Web Developer Intern",
+  },
+  {
+  label: "Experience",
+  value: "Digital Transformation & Web Development",
   },
   {
     label: "Focus",

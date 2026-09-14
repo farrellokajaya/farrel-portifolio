@@ -27,11 +27,13 @@ type SiteConfig = {
 export const siteConfig = {
   name: "Farrel Lokajaya",
   initials: "FL",
-  location: "Bandung, Indonesia",
-  status: "Fresh Graduate in Informatics Engineering",
-  headline: "Fresh Graduate · Web Developer · Data Science",
+  location: "South Cikarang, Indonesia",
+  status: "Digital Transformation Intern at PT DENSO Indonesia",
+
+  headline: "Digital Transformation Intern . Web Developer",
+
   description:
-    "Portfolio of Farrel Lokajaya, a fresh graduate in Informatics Engineering with interests in full-stack web development, backend development, machine learning, natural language processing, and data analysis.",
+    "Portfolio of Farrel Lokajaya, a Digital Transformation Intern at PT DENSO Indonesia with experience in web development, data visualization, and machine data acquisition.",
   email: "farrellokajaya1@gmail.com",
   cvUrl: "/documents/Farrel-Lokajaya-CV.pdf",
   profileImage: {
