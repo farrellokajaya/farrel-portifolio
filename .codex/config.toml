@@ -1,0 +1,5 @@
+# Konfigurasi project; hanya dimuat untuk project tepercaya.
+# Persetujuan lingkup implementasi mengikuti AGENTS.md.
+# on-request bukan approval wajib untuk setiap edit file.
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"

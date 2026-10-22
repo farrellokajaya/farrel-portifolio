@@ -17,22 +17,15 @@ export function HomeSection({
   withBorder = true,
 }: HomeSectionProps) {
   const sectionClassName = [
-    "scroll-mt-24 text-foreground",
-    withBorder
-      ? "border-b border-border"
-      : "",
-    tone === "muted"
-      ? "bg-section-muted"
-      : "bg-background",
+    "text-foreground",
+    withBorder ? "border-b border-border" : "",
+    tone === "muted" ? "bg-section-muted" : "bg-background",
   ]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <section
-      id={id}
-      className={sectionClassName}
-    >
+    <section id={id} className={sectionClassName}>
       <RootContainer className="py-16 sm:py-20 lg:py-24">
         {children}
       </RootContainer>

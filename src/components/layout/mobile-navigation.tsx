@@ -1,16 +1,8 @@
 "use client";
 
-import {
-  useEffect,
-  useId,
-  useState,
-} from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  Download,
-  Menu,
-  X,
-} from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 
 import { navigationItems } from "@/data/navigation";
 import { siteConfig } from "@/data/site-config";
@@ -22,38 +14,46 @@ export function MobileNavigation() {
   const navigationId = useId();
   const activeSection = useActiveSection();
   const [isOpen, setIsOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!isOpen) {
       return;
     }
 
-    const previousOverflow =
-      document.body.style.overflow;
+    const dialog = dialogRef.current;
+    const trigger = triggerRef.current;
 
-    const handleKeyDown = (
-      event: KeyboardEvent,
-    ) => {
-      if (event.key === "Escape") {
+    if (!dialog) {
+      return;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+
+    const desktopMedia = window.matchMedia("(min-width: 80rem)");
+
+    const handleDesktopChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
         setIsOpen(false);
       }
     };
 
+    desktopMedia.addEventListener("change", handleDesktopChange);
+
+    dialog.showModal();
+    closeButtonRef.current?.focus({ preventScroll: true });
     document.body.style.overflow = "hidden";
 
-    document.addEventListener(
-      "keydown",
-      handleKeyDown,
-    );
-
     return () => {
-      document.body.style.overflow =
-        previousOverflow;
+      document.body.style.overflow = previousOverflow;
+      desktopMedia.removeEventListener("change", handleDesktopChange);
+      dialog.close();
 
-      document.removeEventListener(
-        "keydown",
-        handleKeyDown,
-      );
+      if (!desktopMedia.matches && trigger?.isConnected) {
+        trigger.focus({ preventScroll: true });
+      }
     };
   }, [isOpen]);
 
@@ -64,6 +64,7 @@ export function MobileNavigation() {
   return (
     <div className="xl:hidden">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Open navigation menu"
@@ -71,27 +72,30 @@ export function MobileNavigation() {
         aria-controls={navigationId}
         className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
-        <Menu
-          className="size-5"
-          aria-hidden="true"
-          strokeWidth={1.8}
-        />
+        <Menu className="size-5" aria-hidden="true" strokeWidth={1.8} />
       </button>
 
       {isOpen ? (
-        <div className="fixed inset-0 z-[100] xl:hidden">
+        <dialog
+          ref={dialogRef}
+          id={navigationId}
+          aria-label="Mobile navigation"
+          aria-modal="true"
+          onCancel={(event) => {
+            event.preventDefault();
+            closeNavigation();
+          }}
+          className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden border-0 bg-transparent p-0 text-foreground backdrop:bg-transparent xl:hidden"
+        >
           <button
             type="button"
             onClick={closeNavigation}
             aria-label="Close navigation menu"
+            tabIndex={-1}
             className="absolute inset-0 z-0 cursor-default bg-black/55 backdrop-blur-sm"
           />
 
           <div
-            id={navigationId}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Mobile navigation"
             className="absolute inset-y-0 right-0 z-10 flex h-dvh w-full flex-col overflow-hidden border-l border-border bg-background shadow-2xl sm:max-w-sm"
           >
             <div className="flex h-16 shrink-0 items-center justify-between border-b border-border px-5">
@@ -106,17 +110,13 @@ export function MobileNavigation() {
               </div>
 
               <button
+                ref={closeButtonRef}
                 type="button"
                 onClick={closeNavigation}
                 aria-label="Close navigation menu"
-                autoFocus
                 className="inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               >
-                <X
-                  className="size-5"
-                  aria-hidden="true"
-                  strokeWidth={1.8}
-                />
+                <X className="size-5" aria-hidden="true" strokeWidth={1.8} />
               </button>
             </div>
 
@@ -126,9 +126,7 @@ export function MobileNavigation() {
             >
               <ul className="space-y-2">
                 {navigationItems.map((item) => {
-                  const isActive =
-                    activeSection ===
-                    item.sectionId;
+                  const isActive = activeSection === item.sectionId;
 
                   return (
                     <li key={item.sectionId}>
@@ -137,16 +135,9 @@ export function MobileNavigation() {
                         onClick={(event) => {
                           closeNavigation();
 
-                          handleSameSectionNavigation(
-                            event,
-                            item.sectionId,
-                          );
+                          handleSameSectionNavigation(event, item.sectionId);
                         }}
-                        aria-current={
-                          isActive
-                            ? "location"
-                            : undefined
-                        }
+                        aria-current={isActive ? "location" : undefined}
                         className={[
                           "flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors",
                           "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
@@ -180,16 +171,13 @@ export function MobileNavigation() {
                   variant: "primary",
                 })}
               >
-                <Download
-                  className="size-4 shrink-0"
-                  aria-hidden="true"
-                />
+                <Download className="size-4 shrink-0" aria-hidden="true" />
 
                 <span>Download CV</span>
               </a>
             </div>
           </div>
-        </div>
+        </dialog>
       ) : null}
     </div>
   );

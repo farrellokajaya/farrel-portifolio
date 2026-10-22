@@ -37,7 +37,7 @@ export const siteConfig = {
   email: "farrellokajaya1@gmail.com",
   cvUrl: "/documents/Farrel-Lokajaya-CV.pdf",
   profileImage: {
-    src: "/images/profile/farrel-profile.jpg",
+    src: "/images/profile/farrel-profile-v2.jpg",
     alt: "Portrait of Farrel Lokajaya",
   },
   socialLinks: {
